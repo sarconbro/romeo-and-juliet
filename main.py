@@ -56,7 +56,7 @@ def main(text, n=50):
     print('Let\'s count all words in Shakespeare\'s "Romeo and Juliet"!')
     n_answer = input(
         f'How many Top Words do you want to know? \n'
-        f'(supports 1 - {len(freq)}, invalid input defaults to 50): ')
+        f'(supports 1 - {len(freq)}, invalid input defaults to {n}): ')
     if n_answer.isdigit() and 1 <= int(n_answer) <= len(freq):
         n = int(n_answer)
     top_n_dict = top_n_words(freq, n)
