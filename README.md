@@ -1,7 +1,7 @@
 # Romeo and Juliet – Word Count
 
 Counts all words in Shakespeare's *Romeo and Juliet* and prints the most
-frequent ones. Built during the Masterschool Python bootcamp.
+frequent ones. Built during my training at MSIT (Master School Institute of Technology).
 
 ## Files
 
