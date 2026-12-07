@@ -5,9 +5,10 @@ import play
 
 def get_words(text):
     """Split text into lowercase words without surrounding punctuation."""
-    punctuation = ".,;:!?'\"-()[]´`"
+    punctuation = ".,;:!?'\"-()[]´`’‘_"
     words = []
-    for word in text.split():
+    # Replace dashes with spaces, so split() separates word—word.
+    for word in text.replace('—', ' ').split():
         word = word.strip(punctuation)
         # An empty string is falsy, so pure punctuation is skipped.
         if word:
@@ -64,4 +65,4 @@ def main(text, n=50):
 
 
 if __name__ == '__main__':
-    main(play.PLAY, 10)
+    main(play.PLAY)
