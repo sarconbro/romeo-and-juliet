@@ -1,50 +1,62 @@
+"""Count the words in Romeo and Juliet and print the most frequent ones."""
+
 import play
 
 
 def get_words(text):
-    punctuation = ".,;:!?'\"-()[]´`"  # satzzeichen definieren
-    words = []  # leere liste init
-    for word in text.split():  # loops durch die splits
-        word = word.strip(punctuation)  # word ohne satzzeichen am rand
-        if word:  # falls word ein leerer string ist == False, wird dann nicht appended
-            words.append(word.lower())  # word.lower ohne punctuation in words liste dazu packen
+    """Split text into lowercase words without surrounding punctuation."""
+    punctuation = ".,;:!?'\"-()[]´`"
+    words = []
+    for word in text.split():
+        word = word.strip(punctuation)
+        # An empty string is falsy, so pure punctuation is skipped.
+        if word:
+            words.append(word.lower())
     return words
 
 
 def words_frequency(words):
-    count_word_occurences = {}  # leeres dict init
-    for word in words:  # loops durch jedes wort
-        if word not in count_word_occurences:  # neuer key anlegen wenn wort 1. mal
-            count_word_occurences[word] = 0  # counter für neuen key init = 0
-        count_word_occurences[word] += 1  # increment counter für wort
-    return count_word_occurences
+    """Return a dict that maps each word to how often it occurs."""
+    count_word_occurrences = {}
+    for word in words:
+        if word not in count_word_occurrences:
+            count_word_occurrences[word] = 0
+        count_word_occurrences[word] += 1
+    return count_word_occurrences
 
 
 def top_n_words(freq, n):
-    words_by_occurence = []  # leere liste init
-    for word, occurence in freq.items():  # loops through freq um:
-        words_by_occurence.append((occurence,
-                                   word))  # liste zu füllen, aber keys und values swapped (dict hat unique keys, bei swap würden sonst gleiche occurrences (values) verloren gehen)
-    words_by_occurence.sort(reverse=True)  # liste sortieren, descending order durch reverse = True
-    top_n_dict = {}  # dict init, dict behält order seit python 3.7 - ich möchte nicht die liste als f-string in der func print, sondern in main aufrufen
-    for occurence, word in words_by_occurence[:n]:  # loop through liste bis slice n um top n nacheinander zu print
-        top_n_dict[word] = occurence  # dict fill für n
+    """Return the n most frequent words as a dict, most frequent first."""
+    # Store (occurrence, word) tuples, so sorting orders by occurrence.
+    # Swapping keys and values in a dict instead would lose words with
+    # the same count, because dict keys are unique.
+    words_by_occurrence = []
+    for word, occurrence in freq.items():
+        words_by_occurrence.append((occurrence, word))
+    words_by_occurrence.sort(reverse=True)
+    # Dicts keep their insertion order (since Python 3.7), so the
+    # ranking survives and printing can happen in main().
+    top_n_dict = {}
+    for occurrence, word in words_by_occurrence[:n]:
+        top_n_dict[word] = occurrence
     return top_n_dict
 
 
 def print_top_n(top_n_dict):
-    rank = 1  # rank init 1 für f-string
-    for word, occurence in top_n_dict.items():  # gibt jedem key/value (word/occurence) pair eine eigene zeile bei output
-        print(f'Top {rank} is "{word}" with {occurence} occurences.')
+    """Print one line per word with its rank."""
+    rank = 1
+    for word, occurrence in top_n_dict.items():
+        print(f'Top {rank} is "{word}" with {occurrence} occurrences.')
         rank += 1
 
 
-def main(text, n=50):  # default top 50 output laut aufgabenstellung
+def main(text, n=50):
     words = get_words(text)
     freq = words_frequency(words)
-    print('Let´s count all words in Shakespeare´s "Romeo and Juliet"!')
+    print('Let\'s count all words in Shakespeare\'s "Romeo and Juliet"!')
     n_answer = input(
-        f'How many Top Words do you want to know? \n(supports 1 - {len(freq)}, invalid input defaults to 50): ')
+        f'How many Top Words do you want to know? \n'
+        f'(supports 1 - {len(freq)}, invalid input defaults to 50): ')
     if n_answer.isdigit() and 1 <= int(n_answer) <= len(freq):
         n = int(n_answer)
     top_n_dict = top_n_words(freq, n)
@@ -52,4 +64,4 @@ def main(text, n=50):  # default top 50 output laut aufgabenstellung
 
 
 if __name__ == '__main__':
-  main(play.PLAY, 10)
+    main(play.PLAY, 10)
