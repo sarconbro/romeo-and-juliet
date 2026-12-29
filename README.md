@@ -22,8 +22,10 @@ printed as `word: count`. This version adds:
 
 ## Run
 
+Requires [uv](https://docs.astral.sh/uv/), which also installs the right Python version.
+
 ```bash
-python main.py
+uv run main.py
 ```
 
 The program asks how many top words to show.
